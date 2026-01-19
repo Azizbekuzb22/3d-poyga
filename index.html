@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Neon Racer 3D - Poyga O'yini</title>
+    <link rel="stylesheet" href="style.css">
+
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+
+    <!-- Vite handles imports -->
+</head>
+
+<body>
+    <div id="game-container"></div>
+
+    <div id="ui-layer">
+        <div class="hud-top">
+            <div class="score-box">
+                <div class="label">SCORE</div>
+                <div class="value" id="score-val">0</div>
+            </div>
+            <div class="speed-box">
+                <div class="label">SPEED</div>
+                <div class="value"><span id="speed-val">0</span> km/h</div>
+            </div>
+        </div>
+
+        <div id="start-screen" class="screen">
+            <h1>NEON RACER<br><span>TEZLIK CHEGARASIZ</span></h1>
+            <p class="instructions">
+                Kompyuter: ◀ ▶ tugmalari bilan boshqaring<br>
+                Telefon: Chap va O'ng tugmalarni bosing
+            </p>
+            <button class="btn" id="start-btn">START</button>
+        </div>
+
+        <div id="game-over-screen" class="screen hidden">
+            <h1>O'YIN TUGADI</h1>
+            <p class="instructions">Sizning natijangiz: <span id="final-score"
+                    style="color: #00ffff; font-weight: bold;">0</span></p>
+            <button class="btn" id="restart-btn">QAYTA O'YNASH</button>
+        </div>
+
+        <div id="mobile-controls">
+            <div class="control-btn" id="btn-left">◀</div>
+            <div class="control-btn" id="btn-right">▶</div>
+        </div>
+    </div>
+
+    <script type="module" src="game.js"></script>
+</body>
+
+</html>
